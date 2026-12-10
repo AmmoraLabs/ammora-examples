@@ -219,7 +219,7 @@
     "partner:verify-module-deployment": "tsx src/partner/self-service/deployment-pin.ts"
   },
   "dependencies": {
-    "@ammora-protocol/sdk": "0.3.9",
+    "@ammora-protocol/sdk": "0.4.2",
     "dotenv": "^16.4.5",
     "viem": "^2.33.0"
   },

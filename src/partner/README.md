@@ -1,4 +1,4 @@
-# SDK 0.3.9 partner examples
+# SDK 0.4.2 partner examples
 
 See [partner permissions and review boundaries](../../PERMISSIONS.md). Wallet signatures, token approvals and local request review are your own authorization; asset policies, actual fee rights and administrator actions retain their contract checks.
 
@@ -7,12 +7,12 @@ maps SDK coverage and remaining operational gates. These commands retain the loc
 synthetic scope below. Direct FeeVault/LP examples have separate
 [validation scope](https://github.com/AmmoraLabs/ammora-examples/blob/main/VALIDATION.md).
 
-For external-source registration on GIWA, use the [self-service guide](../../SELF-SERVICE.md) and the feature examples in `self-service/`. They use the public 0.3.9 package and are separate from the offline fixtures below.
+For external-source registration on GIWA, use the [self-service guide](../../SELF-SERVICE.md) and the feature examples in `self-service/`. They use the public 0.4.2 package and are separate from the offline fixtures below.
 
 Live-profile self-service feature commands prepare/read only: `partner:create-test-assets`, `partner:create-test-source`, `partner:configure-test-source`, `partner:diagnose-standard`, `partner:deploy-module`, `partner:verify-module-deployment`, `partner:register`, `partner:activate`, `partner:quote-module`, `partner:prepare-module-claim`, `partner:cancel-registration` and `partner:reconcile-registration`. See the guide for wallet-owned consent, actual timelocks, genuine local plan handling and positive receipt-block payout checks. `partner:standards` lists enabled standards. Quote/claim commands in the offline section below remain separate demonstrations.
 
 These five commands are deterministic **SYNTHETIC_OFFLINE** examples. They use local
-installed SDK 0.3.9 APIs, chain **31337** and a bounded in-memory RPC fixture. No API service,
+installed SDK 0.4.2 APIs, chain **31337** and a bounded in-memory RPC fixture. No API service,
 network, key, signer, wallet prompt or broadcast is involved. Unset `AMMORA_SEND`;
 setting it to `1` makes every command refuse to run.
 
@@ -107,7 +107,7 @@ No existing C1 automation or public contract is restarted by these examples. See
 ## Direct contract state examples
 
 `partner:graduation-state` and `partner:pool-state` read deployed contracts through
-the installed SDK 0.3.9 and RPC. They are separate from the offline examples above and require a
+the installed SDK 0.4.2 and RPC. They are separate from the offline examples above and require a
 raw deployment manifest with independently reviewed addresses, runtime hashes,
 start blocks, source/destination versions and source-review/admission fields:
 
@@ -131,3 +131,28 @@ includes a real, isolated reference-source deployment and its manifest. Its sour
 has public test setters. It qualifies these direct reads and binding/migration
 interfaces; external-source economics/certification, metadata review and aggregation
 eligibility remain separate and are not implied by a successful state read.
+
+## Reviewed partner launches
+
+The SDK exposes fee previews and an unsigned launch planner through the [partner entry point](https://cdn.jsdelivr.net/npm/@ammora-protocol/sdk@0.4.2/docs/release-0.4.2.md). In this example, each trade fee is 1,000 raw units and the protocol share is 200 raw units. This policy applies to the reviewed partner launch factory before and after graduation.
+
+```ts
+import {
+  planAmmoraPartnerNetFeeLaunch,
+  previewAmmoraPartnerNetFeeGraduated,
+  previewAmmoraPartnerNetFeeLaunch,
+} from "@ammora-protocol/sdk/partner";
+
+const curve = previewAmmoraPartnerNetFeeLaunch(1_000n, 5_000);
+const graduated = previewAmmoraPartnerNetFeeGraduated(1_000n, 2_500);
+console.log({ curve, graduated });
+
+export async function preparePartnerLaunch(
+  ...[client, deployment, blockNumber, launch, configId]:
+    Parameters<typeof planAmmoraPartnerNetFeeLaunch>
+) {
+  return planAmmoraPartnerNetFeeLaunch(client, deployment, blockNumber, launch, configId);
+}
+```
+
+For planning, supply a recent pinned block, your launch parameters, a reviewed deployment manifest and a qualified Config ID. The SDK checks the factory runtime, treasury and enabled Config at the pinned block. The returned transaction still requires wallet review and authorization. Existing factories and independently deployed curves use their own deployed fee policies.

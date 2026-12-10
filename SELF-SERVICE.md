@@ -1,4 +1,4 @@
-# External-source self-service onboarding — SDK 0.3.9
+# External-source self-service onboarding — SDK 0.4.2
 
 Use this guide when your team already owns a compatible external revenue source and wants to connect it to Ammora's managed trading and revenue modules. Ordinary launchpads should start with [LAUNCHPAD.md](LAUNCHPAD.md): creating an Ammora Config is already permissionless and does **not** require this admission process.
 
@@ -12,7 +12,7 @@ A new implementation/standard needs shared review and bootstrap. Existing-module
 
 ## Prepare your team's inputs
 
-Install Node24, clone this repository and run `npm ci --ignore-scripts`. Its lockfile uses the published `@ammora-protocol/sdk`0.3.9 package. Keep `AMMORA_SEND=0` and `AMMORA_READ_RECEIPT=''` for the commands below. These commands only read, prepare unsigned requests, or reconcile known hashes. They never load a private key or send a transaction. Your application connects its own wallet and durable submission journal.
+Install Node24, clone this repository and run `npm ci --ignore-scripts`. Its lockfile uses the published `@ammora-protocol/sdk`0.4.2 package. Keep `AMMORA_SEND=0` and `AMMORA_READ_RECEIPT=''` for the commands below. These commands only read, prepare unsigned requests, or reconcile known hashes. They never load a private key or send a transaction. Your application connects its own wallet and durable submission journal.
 
 Use GIWA Sepolia (chain91342) with native test ETH for gas. Quote/base ERC20 balances are separate from native ETH. Own the source/controller wallet, obtain the actual source owner's and every initial rights holder's consent, and fund only the assets your source needs. Fee rights do not authorize spending another holder's tokens.
 

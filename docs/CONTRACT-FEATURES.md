@@ -1,4 +1,4 @@
-# Contract example inventory — SDK 0.3.9
+# Contract example inventory — SDK 0.4.2
 
 Each command calls a contract operation or exposes an agent tool. Shared helpers handle transport, previews and owner authorization. See [permission and review boundaries](../PERMISSIONS.md): a command, preview or SDK export does not grant wallet, asset-policy or administrator authority.
 

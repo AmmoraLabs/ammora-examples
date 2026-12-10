@@ -40,13 +40,13 @@ test("ALMM example import path now resolves the exact published SDK functions", 
 test("old stablecoin plans cannot pass the execution boundary even with a valid review hash", () => {
   const dir = mkdtempSync(join(tmpdir(), "ammora-plan-version-"));
   try {
-    for (const version of ["0.3.7", "0.3.9"]) {
+    for (const version of ["0.3.7", "0.3.9", "0.4.2"]) {
       const payload = {schemaVersion:1,sdkVersion:version};
       const reviewHash = createHash("sha256").update(JSON.stringify(payload,null,2)).digest("hex");
       const file=join(dir,"plan.json");writeFileSync(file,JSON.stringify({...payload,reviewHash}));
       const result=spawnSync(process.execPath,["--import","tsx","src/stablecoin/execute.ts","unused.json",file,reviewHash],{encoding:"utf8",env:{...process.env,AMMORA_SEND:"0",AMMORA_PRIVATE_KEY:""}});
       assert.notEqual(result.status,0);
-      assert.match(result.stderr+result.stdout,version==="0.3.7"?/Review hash\/schema mismatch/:/Execution needs AMMORA_SEND/);
+      assert.match(result.stderr+result.stdout,version==="0.4.2"?/Execution needs AMMORA_SEND/:/Review hash\/schema mismatch/);
     }
   } finally { rmSync(dir,{recursive:true,force:true}); }
 });

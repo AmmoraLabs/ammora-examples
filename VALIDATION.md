@@ -1,4 +1,6 @@
-# Validation — SDK 0.3.9
+# Example validation
+
+The current checkout pins SDK 0.4.2. The GIWA execution records below retain the original SDK version and network state.
 
 ## Fresh partner execution — 2026-11-05
 
@@ -10,7 +12,7 @@ This update changes Markdown guidance only. SDK/dependency artifacts, executable
 
 ## SDK 0.3.9 compatibility and fee-routing release
 
-The current package pin is SDK **0.3.9** and Math **0.3.0**. Fee readiness, delegation, revocation and separate-payout planners are official SDK exports; `extensions/almm-unified/fee-claims-compat.ts` retains only re-exports. Install the public npm package; the deployment profile remains explicit.
+At the time of this qualification, the package pin was SDK **0.3.9** and Math **0.3.0**. Fee readiness, delegation, revocation and separate-payout planners are official SDK exports; `extensions/almm-unified/fee-claims-compat.ts` retains only re-exports. Install the public npm package; the deployment profile remains explicit.
 
 - **PASSED_THIS_RUN:** final physical archive consumer,190 downstream declaration imports, fresh example project types, unified types,185 existing cases and3 official-export cases. The actual anonymous registry install and locked 188-case example suite passed; default versionless installation also selected 0.3.9.
 - **REUSED:** unchanged GIWA lifecycle, Creator/Partner/multiple-recipient and LP delegation/denial proofs below, and the qualified43-transaction ALMM fee-routing flow. No past transaction is replayed.
