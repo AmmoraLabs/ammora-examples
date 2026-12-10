@@ -11,7 +11,7 @@ can select a reviewed local snapshot elsewhere. The other quickstarts need no da
 ```bash
 npm init -y
 npm pkg set type=module
-npm install --save-exact @ammora-protocol/sdk@0.3.4 viem dotenv
+npm install --save-exact @ammora-protocol/sdk@0.4.2 viem dotenv
 npm install --save-dev tsx typescript @types/node
 ```
 
@@ -20,9 +20,7 @@ The files use ES modules and top-level `await`. `npm pkg set type=module` adds
 `"type": "module"` to `package.json`; omitting it leaves a new npm project in
 CommonJS mode and `tsx` refuses to start the quickstart.
 
-SDK 0.3.4 is published under npm `latest` as of 2026-10-25; `beta` remains 0.3.3.
-Math stays 0.3.0. A new project's unversioned `npm install @ammora-protocol/sdk` selects 0.3.4; the
-command above pins that version exactly. In this repository use `npm ci --ignore-scripts`
+The command above pins SDK 0.4.2 exactly. It brings in Math 0.3.0. In this repository use `npm ci --ignore-scripts`
 to preserve the committed lockfile. Existing pins and lockfiles do not update automatically.
 Installing the SDK does not activate a partner module, change recipients or grant a wallet permission.
 

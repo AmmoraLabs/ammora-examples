@@ -1,6 +1,6 @@
 # Ammora integration examples
 
-Build a launchpad, quote a swap, add liquidity or integrate fee claims on **GIWA Sepolia (chain ID `91342`)**. This repository pins `@ammora-protocol/sdk@0.3.9` and provides runnable TypeScript examples for each workflow.
+Build a launchpad, quote a swap, add liquidity or integrate fee claims on **GIWA Sepolia (chain ID `91342`)**. This repository pins `@ammora-protocol/sdk@0.4.2` and provides runnable TypeScript examples for each workflow.
 
 [Ammora Docs](https://docs.ammora.org/) · [Browse individual examples](https://docs.ammora.org/examples) · [SDK on npm](https://www.npmjs.com/package/@ammora-protocol/sdk)
 

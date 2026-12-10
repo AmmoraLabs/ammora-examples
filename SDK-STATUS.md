@@ -1,12 +1,10 @@
-# SDK 0.3.9: public APIs and live deployment status
+# Ammora SDK package and deployment status
 
-Reviewed 2026-11-04 on GIWA Sepolia (chain 91342). Public SDK **0.3.9 is npm latest**; Math remains **0.3.0**. No SDK package was republished during latest promotion.
+The public examples pin SDK **0.4.2** from npm. SDK 0.4.2 installs Math **0.3.0** as its exact dependency. The review covers partner launch fee planners, curve routing for reviewed launchpads and token trade data reads.
 
-```sh
-npm install @ammora-protocol/sdk viem
-```
+See the [SDK 0.4.2 release notes](https://cdn.jsdelivr.net/npm/@ammora-protocol/sdk@0.4.2/docs/release-0.4.2.md) and the [partner quickstart](PARTNER-QUICKSTART.md).
 
-A fresh anonymous project installed the versionless SDK as 0.3.9. All 74 package files, SDK runtime/declarations, Math and the four entrypoints matched the qualified public artifact. The examples pin 0.3.9 with a committed lockfile. Their 188 offline tests and root/unified typechecks passed with the actual npm package. Use [the launchpad guide](LAUNCHPAD.md), [agent guide](AGENT-LAUNCHPAD.md), or [stablecoin quickstart](STABLECOIN-QUICKSTART.md).
+On 2026-11-04, SDK 0.3.9 was the npm default. Its independently verified GIWA execution, archives and consumer results below retain their original scope.
 
 ## Permission boundaries are separate from package availability
 

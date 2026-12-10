@@ -1,6 +1,6 @@
 /**
  * Read-only GIWA deployment check. Save this file and runtime-pins.giwa.json in the same directory.
- * In a Node.js ESM project, install @ammora-protocol/sdk@0.3.9, viem, dotenv and tsx, then run
+ * In a Node.js ESM project, install @ammora-protocol/sdk@0.4.2, viem, dotenv and tsx, then run
  *   AMMORA_CHAIN_ID=91342 AMMORA_GIWA_GENERATION=auto-route npx tsx verify-deployment.ts
  */
 import "dotenv/config";
